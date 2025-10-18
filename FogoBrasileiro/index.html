@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pedidos - Fogo Brasileiro</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    rel="stylesheet"
+  />
+
+  <style>
+    body {
+      background-color: #0d0d0d;
+      font-family: 'Segoe UI', sans-serif;
+      color: #f5f5f5;
+    }
+
+    header {
+      background-color: #1a1a1a;
+      border-bottom: 2px solid #ff2e2e;
+      padding: 15px 0;
+      text-align: center;
+    }
+
+    header h2 {
+      color: #ff2e2e;
+      margin: 0;
+      font-weight: bold;
+    }
+
+    h1, h4, h5 {
+      color: #ff2e2e;
+    }
+
+    .text-muted {
+      color: #aaa !important;
+    }
+
+    .card {
+      background-color: #1a1a1a;
+      border: 1px solid #2c2c2c;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(255, 0, 0, 0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      margin-bottom: 20px;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 20px rgba(255, 0, 0, 0.25);
+    }
+
+    .card img {
+      border-top-left-radius: 15px;
+      border-top-right-radius: 15px;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .form-control {
+      background-color: #111;
+      border: 1px solid #444;
+      color: #fff;
+    }
+
+    .form-control:focus {
+      border-color: #ff2e2e;
+      box-shadow: 0 0 5px #ff2e2e;
+    }
+
+    .btn-whatsapp {
+      background-color: #25D366;
+      color: white;
+      font-weight: bold;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: #1ebe5a;
+      transform: scale(1.03);
+    }
+
+    .card-body h5 {
+      color: #ff3b3b;
+      font-weight: bold;
+    }
+
+    footer {
+      background-color: #111;
+      color: #ccc;
+      text-align: center;
+      padding: 15px 0;
+      margin-top: 50px;
+      border-top: 1px solid #ff2e2e33;
+    }
+
+    .modal-content {
+      background-color: #1a1a1a;
+      color: white;
+      border: 1px solid #ff2e2e55;
+    }
+
+    .btn-success {
+      background-color: #ff2e2e;
+      border: none;
+    }
+
+    .btn-success:hover {
+      background-color: #e02424;
+    }
+
+    #summary-details p {
+      color: #f2f2f2;
+    }
+
+    .alert-acrescimo {
+      background-color: #2c0000;
+      color: #ff4c4c;
+      border: 1px solid #ff2e2e;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .section-about {
+      margin-top: 50px;
+      padding: 20px;
+      background-color: #1a1a1a;
+      border-radius: 15px;
+      border: 1px solid #2c2c2c;
+    }
+
+    .section-about h4 {
+      margin-bottom: 15px;
+    }
+
+    .section-about p {
+      color: #ccc;
+    }
+
+    /* Botão fixo do Instagram */
+  .instagram-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: linear-gradient(45deg, #833AB4, #FD1D1D, #FCB045); /* gradiente roxo/rosa */
+  color: white;
+  border-radius: 50%;
+  width: 55px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  box-shadow: 0 4px 10px rgba(131, 58, 180, 0.4);
+  z-index: 9999;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  text-decoration: none;
+}
+
+.instagram-float:hover {
+  opacity: 0.85;
+  transform: scale(1.1);
+  color: #fff;
+}
+
+/* Responsivo */
+@media (max-width: 576px) {
+  .instagram-float {
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <h2>🔥 Fogo Brasileiro 🔥</h2>
+  </header>
+
+  <div class="container py-4">
+    <div class="alert-acrescimo">
+      ⚠️ Compras abaixo de 10 sacos terão um acréscimo de R$ 3,99 por saco.
+    </div>
+
+    <div class="section-about text-center">
+      <h4>Sobre Nós</h4>
+      <p>Na <strong>Fogo Brasileiro</strong>, somos especialistas em fornecer carvão de alta qualidade para churrascos, eventos e restaurantes. Nosso foco é qualidade, agilidade na entrega e atendimento personalizado pelo WhatsApp.</p>
+    </div>
+
+    <h1 class="text-center mb-4 fw-bold">Monte seu Pedido</h1>
+
+    <div class="row" id="itemsContainer">
+      <!-- Item 2kg -->
+      <div class="col-md-4">
+        <div class="card">
+          <img src="Imagem/Carvão_kg.JPEG" class="card-img-top" alt="Carvão 2kg" />
+          <div class="card-body text-center">
+            <h5 class="card-title">Carvão 2kg</h5>
+            <p class="text-muted">Ideal para churrascos a tarde.</p>
+            <p class="fw-bold mb-2 text-light">R$ 9,00</p>
+            <input type="number" class="form-control item-quantity" min="0" max="100000" value="0" data-weight="2kg" data-price="9" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 4kg -->
+      <div class="col-md-4">
+        <div class="card">
+          <img src="Imagem/Carvão_4kg.JPEG" class="card-img-top" alt="Carvão 4kg" />
+          <div class="card-body text-center">
+            <h5 class="card-title">Carvão 4kg</h5>
+            <p class="text-muted">Perfeito para churrascos familiares.</p>
+            <p class="fw-bold mb-2 text-light">R$ 17,00</p>
+            <input type="number" class="form-control item-quantity" min="0" max="100000" value="0" data-weight="4kg" data-price="17" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 8kg -->
+      <div class="col-md-4">
+        <div class="card">
+          <img src="Imagem/carvao-saco-de-8kg.webp" class="card-img-top" alt="Carvão 8kg" />
+          <div class="card-body text-center">
+            <h5 class="card-title">Carvão 8kg</h5>
+            <p class="text-muted">Dura muito mais tempo.</p>
+            <p class="fw-bold mb-2 text-light">R$ 36,00</p>
+            <input type="number" class="form-control item-quantity" min="0" max="100000" value="0" data-weight="8kg" data-price="36" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mt-4">
+      <div class="card-body">
+        <h4 class="text-center mb-3">Resumo do Pedido</h4>
+        <div id="summary-details" class="mb-3 text-center text-muted">Nenhum item selecionado.</div>
+        <h5 class="text-center">Total: <span id="orderTotal">R$ 0,00</span></h5>
+        <div class="d-grid mt-3">
+          <button id="whatsappBtn" class="btn btn-whatsapp btn-lg" disabled>📱 Enviar Pedido no WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botão Instagram fixo -->
+  <a href="https://www.instagram.com/fogobrasileiro_?igsh=MTRmdmI4ejVmMWFsMw==" target="_blank" class="instagram-float" aria-label="Instagram Fogo Brasileiro">
+    <i class="bi bi-instagram"></i>
+  </a>
+
+  <!-- Modal de boas-vindas -->
+  <div class="modal fade" id="welcomeModal" tabindex="-1" aria-labelledby="welcomeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content text-center">
+        <div class="modal-header border-0">
+          <h5 class="modal-title w-100" id="welcomeModalLabel">🔥 Bem-vindo à Fogo Brasileiro! onde Você é a nossa Maior prioridade</h5>
+        </div>
+        <div class="modal-body">
+          <p>Monte seu pedido e envie diretamente para o WhatsApp de nossos vendedores😉.</p>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-success w-100" data-bs-dismiss="modal">Começar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>©2025 <span style="color:#ff2e2e;">Fogo Brasileiro e Pedro Garcia</span> — Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const CONTACT_NUMBERS = ["5511996532264"];
+    const MIN_SACOS = 10;
+    const ACRESCIMO = 3.99;
+
+    const quantityInputs = document.querySelectorAll('.item-quantity');
+    const orderTotalElement = document.getElementById('orderTotal');
+    const summaryDetails = document.getElementById('summary-details');
+    const whatsappBtn = document.getElementById('whatsappBtn');
+    const welcomeModal = new bootstrap.Modal(document.getElementById('welcomeModal'));
+
+    let currentWhatsappMessage = '';
+    let currentContactNumber = '';
+
+    function updateOrder() {
+      let total = 0;
+      let totalItems = 0;
+      let summaryText = '';
+      let detailsHtml = '';
+
+      quantityInputs.forEach(input => {
+        const quantity = parseInt(input.value) || 0;
+        const weight = input.dataset.weight;
+        const price = parseFloat(input.dataset.price);
+
+        if (quantity > 0) {
+          totalItems += quantity;
+          total += price * quantity;
+          detailsHtml += `<p><strong>${quantity}x ${weight}</strong> (R$ ${price.toFixed(2).replace('.', ',')} cada)</p>`;
+          summaryText += `• ${quantity}x ${weight} (R$ ${price.toFixed(2).replace('.', ',')} cada)\n`;
+        }
+      });
+
+      let acrescimoTotal = 0;
+      if (totalItems > 0 && totalItems < MIN_SACOS) {
+        acrescimoTotal = ACRESCIMO * totalItems;
+        total += acrescimoTotal;
+        detailsHtml += `<p class='fw-bold text-danger'>Acréscimo aplicado: R$ ${acrescimoTotal.toFixed(2).replace('.', ',')}</p>`;
+        summaryText += `\nAcréscimo por compra menor que ${MIN_SACOS} sacos: R$ ${acrescimoTotal.toFixed(2).replace('.', ',')}\n`;
+      }
+
+      const finalTotal = total.toFixed(2);
+      orderTotalElement.textContent = `R$ ${finalTotal.replace('.', ',')}`;
+
+      if (totalItems > 0) {
+        summaryDetails.innerHTML = detailsHtml;
+        whatsappBtn.disabled = false;
+        currentContactNumber = CONTACT_NUMBERS[0];
+        currentWhatsappMessage = `🔥 Olá! Gostaria de fazer um pedido de carvão 🔥\n\n${summaryText}\nTotal Final: R$ ${finalTotal.replace('.', ',')}\n\n📦 Por favor, confirme a disponibilidade e o valor do frete.\n💬 Obrigado!`;
+      } else {
+        summaryDetails.innerHTML = 'Nenhum item selecionado.';
+        whatsappBtn.disabled = true;
+      }
+    }
+
+    function sendOrderToWhatsapp() {
+      const encoded = encodeURIComponent(currentWhatsappMessage);
+      window.open(`https://api.whatsapp.com/send?phone=${currentContactNumber}&text=${encoded}`, '_blank');
+    }
+
+    whatsappBtn.addEventListener('click', sendOrderToWhatsapp);
+    quantityInputs.forEach(i => i.addEventListener('input', updateOrder));
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateOrder();
+      welcomeModal.show();
+    });
+  </script>
+</body>
+</html>
